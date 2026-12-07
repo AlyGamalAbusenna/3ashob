@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lux-black: #060607;
+  --color-lux-obsidian: #0B0B0D;
+  --color-lux-surface: #121215;
+  --color-lux-card: #16161A;
+  --color-lux-gold: #D4AF37;
+  --color-lux-champagne: #F3DF9E;
+  --color-lux-bronze: #9F7C24;
+  --color-lux-white: #FFFFFF;
+  --color-lux-ivory: #F7F5F0;
+  --color-lux-muted: #A4A096;
+
+  --font-signature: "Amiri", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #060607;
+    color: #F7F5F0;
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #060607;
+    background-image:
+      radial-gradient(ellipse 65% 45% at 75% 8%, rgba(212, 175, 55, 0.11) 0%, rgba(6, 6, 7, 0) 65%),
+      radial-gradient(ellipse 55% 40% at 15% 22%, rgba(255, 255, 255, 0.04) 0%, rgba(6, 6, 7, 0) 60%),
+      radial-gradient(ellipse 70% 50% at 50% 85%, rgba(212, 175, 55, 0.06) 0%, rgba(6, 6, 7, 0) 65%);
+    background-attachment: fixed;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-signature {
+  font-family: "Amiri", Georgia, serif;
+}
+
+.font-ui {
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+/* Luxury Black, Gold & White Gallery Glass Surfaces */
+.lux-glass {
+  background: linear-gradient(155deg, rgba(22, 22, 26, 0.86) 0%, rgba(11, 11, 13, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lux-glass-gold {
+  background: linear-gradient(155deg, rgba(26, 23, 18, 0.85) 0%, rgba(11, 11, 13, 0.95) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lux-nav-pill {
+  background: rgba(10, 10, 12, 0.84);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(125deg, #FFFFFF 0%, #F3DF9E 38%, #D4AF37 74%, #B58C26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smooth horizontal marquee for Featured Works */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.works-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 44s linear infinite;
+}
+
+.works-marquee-track:hover,
+.works-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* Accessible 3D Honor Flip Cards (supports hover, click/tap, and keyboard toggle) */
+.honor-flip-scene {
+  perspective: 1200px;
+}
+
+.honor-flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .honor-flip-scene:hover .honor-flip-card {
+    transform: rotateY(180deg);
+  }
+}
+
+.honor-flip-scene.is-flipped .honor-flip-card {
+  transform: rotateY(180deg);
+}
+
+.honor-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.honor-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060607;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A261D;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
